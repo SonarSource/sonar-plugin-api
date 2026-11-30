@@ -55,23 +55,23 @@ class SensorContextTest {
   }
 
   @Test
-  void newOptionalDecisionCandidate_shouldSaveAnOrdinaryIssue_whenNotImplemented() {
+  void newOptionalIssueCandidate_shouldSaveAnOrdinaryIssue_whenNotImplemented() {
     NewIssue issue = mock(NewIssue.class);
     SensorContext underTest = mock(SensorContext.class, CALLS_REAL_METHODS);
     doReturn(issue).when(underTest).newIssue();
 
-    underTest.newOptionalDecisionCandidate().issue().save();
+    underTest.newOptionalIssueCandidate().issue().save();
 
     verify(issue).save();
   }
 
   @Test
-  void newRequiredDecisionCandidate_shouldSaveNothing_whenNotImplemented() {
+  void newRequiredIssueCandidate_shouldSaveNothing_whenNotImplemented() {
     NewIssue issue = mock(NewIssue.class);
     SensorContext underTest = mock(SensorContext.class, CALLS_REAL_METHODS);
     doReturn(issue).when(underTest).newIssue();
 
-    underTest.newRequiredDecisionCandidate().issue().save();
+    underTest.newRequiredIssueCandidate().issue().save();
 
     verify(issue, never()).save();
   }

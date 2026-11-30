@@ -347,10 +347,10 @@ public interface SensorContext {
    * </p>
    * This API is experimental and can be changed or dropped at any time.
    *
-   * @since 14.3
+   * @since 14.4
    */
   @Beta
-  default NewIssueCandidate newOptionalDecisionCandidate() {
+  default NewIssueCandidate newOptionalIssueCandidate() {
     return FallbackIssueCandidate.optional(newIssue());
   }
 
@@ -362,10 +362,10 @@ public interface SensorContext {
    * </p>
    * This API is experimental and can be changed or dropped at any time.
    *
-   * @since 14.3
+   * @since 14.4
    */
   @Beta
-  default NewIssueCandidate newRequiredDecisionCandidate() {
+  default NewIssueCandidate newRequiredIssueCandidate() {
     return FallbackIssueCandidate.required(newIssue());
   }
 }
