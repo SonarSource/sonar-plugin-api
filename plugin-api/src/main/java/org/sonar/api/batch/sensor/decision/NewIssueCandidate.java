@@ -24,8 +24,8 @@ import org.sonar.api.batch.sensor.issue.NewIssue;
 
 /**
  * Builder for an issue candidate: an issue whose reporting depends on a decision made after the analysis, together with the facts that
- * decision needs. Created by {@link org.sonar.api.batch.sensor.SensorContext#newOptionalDecisionCandidate()} or
- * {@link org.sonar.api.batch.sensor.SensorContext#newRequiredDecisionCandidate()}.
+ * decision needs. Created by {@link org.sonar.api.batch.sensor.SensorContext#newOptionalIssueCandidate()} or
+ * {@link org.sonar.api.batch.sensor.SensorContext#newRequiredIssueCandidate()}.
  * <p>
  * Add the facts first, then build and save {@link #issue()} as any issue. Saving the issue saves the candidate.
  * </p>
