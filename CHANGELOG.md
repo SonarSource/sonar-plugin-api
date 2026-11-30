@@ -1,9 +1,10 @@
 # Changelog
 
 ## 14.4
-* Introduce issue candidates for decision-model rules (experimental, `@Beta`):
+* Introduce the API for decision-model rules (experimental, `@Beta`):
   * Introduce `org.sonar.api.batch.sensor.decision.NewIssueCandidate` and `org.sonar.api.batch.sensor.decision.IssueCandidate`
   * Introduce `org.sonar.api.batch.sensor.SensorContext.newOptionalIssueCandidate()` and `newRequiredIssueCandidate()`. Engines that do not support decisions report optional candidates as ordinary issues and drop required ones.
+  * Introduce `org.sonar.api.batch.rule.decision.DecisionRulesDefinition`, the scanner-side extension point that declares the decision specifications of rules. Engines that do not support decisions ignore it.
 
 ## 14.3
 * Add `org.sonar.api.issue.IssueStatus.DEFERRED` enum value and map `RESOLVED` with resolution `DEFERRED` to it.
