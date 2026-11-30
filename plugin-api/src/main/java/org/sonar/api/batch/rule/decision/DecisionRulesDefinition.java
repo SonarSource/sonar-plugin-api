@@ -49,12 +49,12 @@ import org.sonar.api.scanner.ScannerSide;
  * }
  * </pre>
  * The interface does not exist on older engines: register the extension only if
- * {@code SonarRuntime.getApiVersion().isGreaterThanOrEqual(Version.create(14, 3))}.
+ * {@code SonarRuntime.getApiVersion().isGreaterThanOrEqual(Version.create(14, 4))}.
  * <p>
  * This API is experimental and can be changed or dropped at any time.
  * </p>
  *
- * @since 14.3
+ * @since 14.4
  */
 @Beta
 @ScannerSide
@@ -88,7 +88,9 @@ public interface DecisionRulesDefinition {
     NewDecisionRule createRule(String ruleKey);
 
     /**
-     * Registers this repository. The engine ignores incomplete or inconsistent specifications, with a warning.
+     * Registers this repository.
+     *
+     * @throws IllegalStateException if a specification of this repository is incomplete or inconsistent
      */
     void done();
   }
