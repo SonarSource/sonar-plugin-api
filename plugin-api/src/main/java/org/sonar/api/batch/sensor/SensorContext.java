@@ -350,7 +350,7 @@ public interface SensorContext {
    * @since 14.3
    */
   @Beta
-  default NewIssueCandidate newOptionalDecisionCandidate() {
+  default NewIssueCandidate newOptionalIssueCandidate() {
     return FallbackIssueCandidate.optional(newIssue());
   }
 
@@ -365,7 +365,7 @@ public interface SensorContext {
    * @since 14.3
    */
   @Beta
-  default NewIssueCandidate newRequiredDecisionCandidate() {
+  default NewIssueCandidate newRequiredIssueCandidate() {
     return FallbackIssueCandidate.required(newIssue());
   }
 }
