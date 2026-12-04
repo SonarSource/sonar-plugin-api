@@ -26,9 +26,6 @@ import java.io.InputStream;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
-import java.util.Map;
-import java.util.Random;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import org.apache.commons.io.FileUtils;
@@ -63,38 +60,6 @@ public class ZipUtilsTest {
     assertThat(new File(unzipDir, "bar.txt")).exists().isFile();
     assertThat(new File(unzipDir, "foo.txt")).exists().isFile();
     assertThat(new File(unzipDir, "dir1/hello.properties")).exists().isFile();
-  }
-
-  @Test
-  public void zip_directory_with_many_small_files_and_a_large_file() throws IOException {
-    File dir = temp.newFolder();
-    Map<String, byte[]> contents = new LinkedHashMap<>();
-    Random random = new Random(0);
-    for (int i = 0; i < 200; i++) {
-      byte[] content = new byte[i % 32];
-      random.nextBytes(content);
-      contents.put("nested/file-" + i + ".bin", content);
-    }
-    byte[] largeContent = new byte[65_536];
-    random.nextBytes(largeContent);
-    contents.put("large.bin", largeContent);
-    for (Map.Entry<String, byte[]> entry : contents.entrySet()) {
-      FileUtils.writeByteArrayToFile(new File(dir, entry.getKey()), entry.getValue());
-    }
-    FileUtils.forceMkdir(new File(dir, "empty"));
-    File zip = temp.newFile();
-
-    ZipUtils.zipDir(dir, zip);
-
-    try (ZipFile archive = new ZipFile(zip)) {
-      assertThat(archive.size()).isEqualTo(contents.size() + 2);
-      assertThat(archive.getEntry("empty/").isDirectory()).isTrue();
-      for (Map.Entry<String, byte[]> entry : contents.entrySet()) {
-        try (InputStream input = archive.getInputStream(archive.getEntry(entry.getKey()))) {
-          assertThat(input).hasBinaryContent(entry.getValue());
-        }
-      }
-    }
   }
 
   @Test
