@@ -20,6 +20,7 @@
 package org.sonar.api.utils;
 
 import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -224,7 +225,7 @@ public final class ZipUtils {
   }
 
   public static void zipDir(File dir, File zip) throws IOException {
-    try (OutputStream out = Files.newOutputStream(zip.toPath());
+    try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(zip.toPath()));
       ZipOutputStream zout = new ZipOutputStream(out)) {
       doZipDir(dir, zout);
     }
