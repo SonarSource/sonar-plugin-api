@@ -1,5 +1,8 @@
 # Changelog
 
+## 14.5
+* Introduce `org.sonar.api.batch.sensor.SensorContext.tenantId()`: the stable ID of the tenant being analyzed, the organization UUID on SonarQube Cloud and the server ID (`Server.getId()`) on SonarQube Server.
+
 ## 14.4
 * Add `DEFERRED_ISSUES_KEY`, `DEFERRED_ISSUES`, `NEW_DEFERRED_ISSUES_KEY` and `NEW_DEFERRED_ISSUES` to `org.sonar.api.measures.CoreMetrics`. The metrics count deferred issues on overall and new code.
 * `CoreMetrics.getMetrics()` now includes `deferred_issues` and `new_deferred_issues`. Platforms registering core metrics reserve these keys; plugins must not declare metrics with the same keys.

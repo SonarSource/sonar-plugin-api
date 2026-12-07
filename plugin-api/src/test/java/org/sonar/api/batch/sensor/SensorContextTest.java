@@ -19,6 +19,7 @@
  */
 package org.sonar.api.batch.sensor;
 
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import org.sonar.api.scanner.Arch;
 import org.sonar.api.scanner.HostPlatform;
@@ -49,6 +50,21 @@ class SensorContextTest {
     assertThat(underTest.hostPlatform()).isSameAs(hostPlatform);
     assertThat(underTest.hostPlatform().getOs()).isEqualTo(Os.LINUX);
     assertThat(underTest.hostPlatform().getArch()).isEqualTo(Arch.AARCH64);
+  }
+
+  @Test
+  void tenantId_shouldBeEmpty_whenNotImplemented() {
+    SensorContext underTest = mock(SensorContext.class, CALLS_REAL_METHODS);
+
+    assertThat(underTest.tenantId()).isEmpty();
+  }
+
+  @Test
+  void tenantId_shouldReturnValue_whenImplemented() {
+    SensorContext underTest = mock(SensorContext.class, CALLS_REAL_METHODS);
+    doReturn(Optional.of("tenant-id")).when(underTest).tenantId();
+
+    assertThat(underTest.tenantId()).contains("tenant-id");
   }
 
   private static class TestHostPlatform implements HostPlatform {
