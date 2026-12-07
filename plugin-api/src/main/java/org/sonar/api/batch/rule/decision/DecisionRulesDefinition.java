@@ -19,13 +19,8 @@
  */
 package org.sonar.api.batch.rule.decision;
 
-import java.util.List;
-import java.util.Map;
-import java.util.OptionalDouble;
-import javax.annotation.CheckForNull;
 import org.sonar.api.Beta;
 import org.sonar.api.ExtensionPoint;
-import org.sonar.api.rule.RuleKey;
 import org.sonar.api.scanner.ScannerSide;
 
 /**
@@ -71,11 +66,6 @@ public interface DecisionRulesDefinition {
      * @param repositoryKey the key of an existing rule repository. The specifications of rules that are not active are ignored.
      */
     NewDecisionRepository createRepository(String repositoryKey);
-
-    @CheckForNull
-    DecisionRepository repository(String repositoryKey);
-
-    List<DecisionRepository> repositories();
   }
 
   interface NewDecisionRepository {
@@ -137,41 +127,6 @@ public interface DecisionRulesDefinition {
      * Replaces the default confidence threshold of the decision. Optional. Must be in (0, 1].
      */
     NewDecisionRule setConfidenceThresholdOverride(double threshold);
-  }
-
-  interface DecisionRepository {
-
-    String key();
-
-    @CheckForNull
-    DecisionRule rule(String ruleKey);
-
-    List<DecisionRule> rules();
-  }
-
-  /**
-   * A registered decision specification. See {@link NewDecisionRule} for the meaning of each field.
-   */
-  interface DecisionRule {
-
-    RuleKey ruleKey();
-
-    int version();
-
-    String question();
-
-    String instructions();
-
-    /**
-     * The facts, from name to description, in declaration order.
-     */
-    Map<String, String> facts();
-
-    Policy policy();
-
-    List<String> keyFacts();
-
-    OptionalDouble confidenceThresholdOverride();
   }
 
   /**
