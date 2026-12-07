@@ -49,12 +49,12 @@ import org.sonar.api.scanner.ScannerSide;
  * }
  * </pre>
  * The interface does not exist on older engines: register the extension only if
- * {@code SonarRuntime.getApiVersion().isGreaterThanOrEqual(Version.create(14, 4))}.
+ * {@code SonarRuntime.getApiVersion().isGreaterThanOrEqual(Version.create(14, 5))}.
  * <p>
  * This API is experimental and can be changed or dropped at any time.
  * </p>
  *
- * @since 14.4
+ * @since 14.5
  */
 @Beta
 @ScannerSide
