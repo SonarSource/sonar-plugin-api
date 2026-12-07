@@ -2,7 +2,7 @@
 
 ## 14.5
 * Introduce issue candidates for decision-model rules (experimental, `@Beta`):
-  * Introduce `org.sonar.api.batch.sensor.decision.NewIssueCandidate` and `org.sonar.api.batch.sensor.decision.IssueCandidate`
+  * Introduce `org.sonar.api.batch.sensor.decision.NewIssueCandidate`
   * Introduce `org.sonar.api.batch.sensor.SensorContext.newOptionalIssueCandidate()` and `newRequiredIssueCandidate()`. Engines that do not support decisions report optional candidates as ordinary issues and drop required ones.
 
 ## 14.4
