@@ -21,6 +21,7 @@ package org.sonar.api.batch.sensor;
 
 import java.io.InputStream;
 import java.io.Serializable;
+import java.util.Optional;
 import org.sonar.api.Beta;
 import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.FileSystem;
@@ -142,6 +143,27 @@ public interface SensorContext {
   @Beta
   default HostPlatform hostPlatform() {
     return HostPlatform.UNKNOWN;
+  }
+
+  /**
+   * Opaque and stable identifier of the tenant being analyzed, for example to bind a commercial licence to it.
+   * <ul>
+   *   <li>On SonarQube Cloud, it is the UUID of the organization. It is the same for all the projects of the organization,
+   *   and it does not change when the organization key is renamed.</li>
+   *   <li>On SonarQube Server, it is the value of {@link org.sonar.api.platform.Server#getId()}.</li>
+   * </ul>
+   * <p>
+   * It is empty when there is no tenant, for example on SonarQube for IDE or with test doubles of this interface.
+   * Sensors must handle that case. The format of the value is not part of the contract and must not be parsed.
+   * </p>
+   * This API is experimental and can be changed or dropped at any time.
+   *
+   * @return never {@code null}
+   * @since 14.5
+   */
+  @Beta
+  default Optional<String> tenantId() {
+    return Optional.empty();
   }
 
   /**
