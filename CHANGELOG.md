@@ -1,9 +1,10 @@
 # Changelog
 
 ## 14.5
-* Introduce issue candidates for decision-model rules (experimental, `@Beta`):
+* Introduce the API for decision-model rules (experimental, `@Beta`):
   * Introduce `org.sonar.api.batch.sensor.decision.NewIssueCandidate`
   * Introduce `org.sonar.api.batch.sensor.SensorContext.newOptionalIssueCandidate()` and `newRequiredIssueCandidate()`. Engines that do not support decisions report optional candidates as ordinary issues and drop required ones.
+  * Introduce `org.sonar.api.batch.rule.decision.DecisionRulesDefinition`, the scanner-side extension point that declares the decision specifications of rules. Engines that do not support decisions ignore it.
 
 ## 14.4
 * Add `DEFERRED_ISSUES_KEY`, `DEFERRED_ISSUES`, `NEW_DEFERRED_ISSUES_KEY` and `NEW_DEFERRED_ISSUES` to `org.sonar.api.measures.CoreMetrics`. The metrics count deferred issues on overall and new code.
