@@ -36,6 +36,7 @@ import org.sonar.api.scanner.ScannerSide;
  *       .setQuestion("...")
  *       .setInstructions("...")
  *       .addFact("fact1", "...")
+ *       .addFact("fact2", "...")
  *       .setPolicy(Policy.PREFER_FALSE_NEGATIVE)
  *       .setKeyFacts("fact1");
  *     // don't forget to call done() to register the repository
@@ -43,8 +44,6 @@ import org.sonar.api.scanner.ScannerSide;
  *   }
  * }
  * </pre>
- * The interface does not exist on older engines: register the extension only if
- * {@code SonarRuntime.getApiVersion().isGreaterThanOrEqual(Version.create(14, 5))}.
  * <p>
  * This API is experimental and can be changed or dropped at any time.
  * </p>
@@ -73,7 +72,7 @@ public interface DecisionRulesDefinition {
     /**
      * Creates the decision specification of a rule of this repository. The key must be unique in the repository.
      *
-     * @throws IllegalArgumentException if the key is not unique
+     * @throws IllegalArgumentException if the key is blank or not unique
      */
     NewDecisionRule createRule(String ruleKey);
 
