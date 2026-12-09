@@ -22,6 +22,7 @@ package org.sonar.api.batch.sensor;
 import java.io.InputStream;
 import java.io.Serializable;
 import java.util.Optional;
+import java.util.OptionalLong;
 import org.sonar.api.Beta;
 import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.FileSystem;
@@ -163,6 +164,37 @@ public interface SensorContext {
   @Beta
   default Optional<String> tenantId() {
     return Optional.empty();
+  }
+
+  /**
+   * Number of non-comment lines of code of a language across the tenant being analyzed, for example to enforce the
+   * lines-of-code limit of a commercial licence. The tenant is the one identified by {@link #tenantId()}: the organization
+   * on SonarQube Cloud, the instance on SonarQube Server.
+   * <p>
+   * All the projects of the tenant count, public and private. Each project contributes its largest branch by total number
+   * of lines of code:
+   * </p>
+   * <ul>
+   *   <li>On SonarQube Cloud, its largest long-lived branch.</li>
+   *   <li>On SonarQube Server, its largest branch, pull requests included.</li>
+   * </ul>
+   * <p>
+   * The value is the latest available one, which can be up to 24 hours old: the analysis does not wait for it to be
+   * refreshed. A measured zero is returned as 0.
+   * </p>
+   * <p>
+   * It is empty when the value is unavailable: when there is no data for the language, when the language is not declared
+   * by the plugin of the calling Sensor (the plugin defines no {@link org.sonar.api.resources.Language} with that key), when
+   * the value cannot be loaded, or when the runtime does not provide it, for example on SonarQube for IDE or with test
+   * doubles of this interface. Sensors must handle that case.
+   * </p>
+   *
+   * @param languageKey the key of a language declared by the plugin of the calling Sensor
+   * @since 14.5
+   */
+  @Beta
+  default OptionalLong tenantNclocByLanguage(String languageKey) {
+    return OptionalLong.empty();
   }
 
   /**
