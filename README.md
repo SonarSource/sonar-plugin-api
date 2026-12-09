@@ -167,10 +167,10 @@ Current version: 13.2.0.3137
 ### SonarQube for IDE
 | Flavor        | Plugin API   |
 |---------------|--------------|
-| Eclipse       | 13.4.2.4284  |
-| IntelliJ      | 13.4.2.4284  |
-| Visual Studio | 13.4.2.4284  |
-| VSCode        | 13.4.2.4284  |
+| Eclipse       | 14.4.0.5671  |
+| IntelliJ      | 14.4.0.5671  |
+| Visual Studio | 14.4.0.5671  |
+| VSCode        | 14.4.0.5671  |
 
 ## Optimizing the execution of sensors
 
