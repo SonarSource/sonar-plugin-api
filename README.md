@@ -163,7 +163,7 @@ For plugin tests, the Scanner Engine version also identifies the versions of `or
 | 25.1.0.102122           | 11.1.0.2693               | —                |
 
 ### SonarQube Cloud
-Current version: 14.5.0.5698
+Current version: 14.3.0.5639
 
 ### SonarQube for IDE
 | Flavor        | Plugin API   |
