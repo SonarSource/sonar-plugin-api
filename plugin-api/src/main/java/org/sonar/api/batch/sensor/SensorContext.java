@@ -179,10 +179,10 @@ public interface SensorContext {
    *   <li>On SonarQube Server, its largest branch, pull requests included.</li>
    * </ul>
    * <p>
-   * It is 0 when the language has no lines of code in the tenant. It is empty when the value is unavailable: when the
-   * language is not declared by the plugin (the plugin defines no {@link org.sonar.api.resources.Language} with that key),
-   * when the value cannot be loaded, or when the runtime does not provide it, for example on SonarQube for IDE or with test
-   * doubles of this interface. Sensors must handle that case.
+   * It is 0 when the language has no lines of code in the tenant. It is empty when the value is unavailable: when the key
+   * is not the key of a {@link org.sonar.api.resources.Language} of the analysis, when the value cannot be loaded, or when
+   * the runtime does not provide it, for example on SonarQube for IDE or with test doubles of this interface. Sensors must
+   * handle that case.
    * </p>
    *
    * @param languageKey the key of the language
