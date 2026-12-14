@@ -76,6 +76,20 @@ class SensorContextTest {
     verify(issue, never()).save();
   }
 
+  @Test
+  void tenantId_shouldBeEmpty_whenNotImplemented() {
+    SensorContext underTest = mock(SensorContext.class, CALLS_REAL_METHODS);
+
+    assertThat(underTest.tenantId()).isEmpty();
+  }
+
+  @Test
+  void tenantNclocByLanguage_shouldBeEmpty_whenNotImplemented() {
+    SensorContext underTest = mock(SensorContext.class, CALLS_REAL_METHODS);
+
+    assertThat(underTest.tenantNclocByLanguage("abl")).isEmpty();
+  }
+
   private static class TestHostPlatform implements HostPlatform {
     @Override
     public Os getOs() {

@@ -21,6 +21,8 @@ package org.sonar.api.batch.sensor;
 
 import java.io.InputStream;
 import java.io.Serializable;
+import java.util.Optional;
+import java.util.OptionalLong;
 import org.sonar.api.Beta;
 import org.sonar.api.SonarRuntime;
 import org.sonar.api.batch.fs.FileSystem;
@@ -144,6 +146,46 @@ public interface SensorContext {
   @Beta
   default HostPlatform hostPlatform() {
     return HostPlatform.UNKNOWN;
+  }
+
+  /**
+   * Opaque and stable identifier of the tenant being analyzed, for example to bind a commercial licence to it.
+   * <ul>
+   *   <li>On SonarQube Cloud, it is the UUID of the organization. It is the same for all the projects of the organization,
+   *   and it does not change when the organization key is renamed.</li>
+   *   <li>On SonarQube Server, it is the server ID. It is stable for the life of the server database: it changes when the
+   *   database is reset or migrated to a new server.</li>
+   * </ul>
+   * <p>
+   * It is empty when the runtime does not provide it, for example on SonarQube for IDE, when the server has no ID, or with
+   * test doubles of this interface. Sensors must handle that case. The format of the value is not part of the contract.
+   * </p>
+   *
+   * @since 14.5
+   */
+  default Optional<String> tenantId() {
+    return Optional.empty();
+  }
+
+  /**
+   * Number of non-comment lines of code of a language across the tenant being analyzed, for example to enforce the
+   * lines-of-code limit of a commercial licence. The tenant is the one identified by {@link #tenantId()}.
+   * <p>
+   * All the projects of the tenant count, public and private. Each project contributes its largest branch by total number
+   * of lines of code, pull requests included.
+   * </p>
+   * <p>
+   * It is 0 when the language has no lines of code in the tenant. It is empty when the value is unavailable: when the key
+   * is not the key of a {@link org.sonar.api.resources.Language} of the analysis, when the value cannot be loaded, or when
+   * the runtime does not provide it, for example on SonarQube for IDE or with test doubles of this interface. Sensors must
+   * handle that case.
+   * </p>
+   *
+   * @param languageKey the key of the language
+   * @since 14.5
+   */
+  default OptionalLong tenantNclocByLanguage(String languageKey) {
+    return OptionalLong.empty();
   }
 
   /**
