@@ -161,7 +161,7 @@ public interface SensorContext {
    * test doubles of this interface. Sensors must handle that case. The format of the value is not part of the contract.
    * </p>
    *
-   * @since 14.5
+   * @since 14.6
    */
   default Optional<String> tenantId() {
     return Optional.empty();
@@ -182,7 +182,7 @@ public interface SensorContext {
    * </p>
    *
    * @param languageKey the key of the language
-   * @since 14.5
+   * @since 14.6
    */
   default OptionalLong tenantNclocByLanguage(String languageKey) {
     return OptionalLong.empty();
