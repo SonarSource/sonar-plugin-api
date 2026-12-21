@@ -24,8 +24,7 @@ dependencies {
   implementation(libs.artifactory.plugin)
 
   constraints {
-    implementation(libs.jackson.databind) {
-      because("CVE-2026-142546, CVE-2026-142548, CVE-2026-150521 affect jackson-databind <= 2.21.9")
-    }
+    // The Artifactory plugin pins an older jackson-databind. Remove once the plugin ships a newer one.
+    implementation(libs.jackson.databind)
   }
 }
