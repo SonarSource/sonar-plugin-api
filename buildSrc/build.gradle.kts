@@ -22,4 +22,9 @@ repositories {
 
 dependencies {
   implementation(libs.artifactory.plugin)
+
+  constraints {
+    // The Artifactory plugin pins an older jackson-databind. Remove once the plugin ships a newer one.
+    implementation(libs.jackson.databind)
+  }
 }

@@ -25,6 +25,7 @@ logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.6.7"
 assertj = { module = "org.assertj:assertj-core", version = "3.27.7" }
 mockito = { module = "org.mockito:mockito-core", version = "5.24.0" }
 junit-dataprovider = { module = "com.tngtech.java:junit-dataprovider", version = "1.13.1" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version = "2.21.10" }
 artifactory-plugin = { module = "com.jfrog.artifactory:com.jfrog.artifactory.gradle.plugin", version.ref = "artifactory-plugin" }
 
 [plugins]
